@@ -342,29 +342,30 @@ h3 { margin: 0 0 8px; }
 .card:hover .card-art > div,
 .card:focus-visible .card-art > div { scale: 1.08; transform: rotate(-3deg); }
 .portfolio.anim-ready:not(.in-view) .card-art,
-.portfolio.anim-ready:not(.in-view) .card-art > div { animation-play-state: paused; }
+.portfolio.anim-ready:not(.in-view) .card-art > div,
+.portfolio.anim-ready:not(.in-view) .device * { animation-play-state: paused; }
 .grad-1 { background-image: linear-gradient(135deg, #EAF3FF, #B9D6FF); }
 .grad-2 { background-image: linear-gradient(135deg, #F1F4F4, #CDE9D5); }
 .grad-3 { background-image: linear-gradient(135deg, #EAF3FF, #9FC2FF); }
 .grad-4 { background-image: linear-gradient(135deg, #140066, #0067F0); }
 .grad-5 { background-image: linear-gradient(135deg, #F1F4F4, #D5DEE3); }
-.mini-pump {
-  width: 58px; height: 92px;
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 8px 16px rgba(25,25,25,.15);
+.device { position: relative; line-height: 0; }
+.device svg { display: block; overflow: visible; }
+.device .led { animation: blink 1.8s ease-in-out infinite; }
+.device .glow { animation: blink 2.6s ease-in-out infinite; }
+.device .trend { stroke-dasharray: 100; }
+.card:hover .device .trend,
+.card:focus-visible .device .trend { animation: draw 1s var(--ease-out) both; }
+.device .arc {
+  animation: signal 1.8s ease-out infinite;
+  animation-delay: calc(var(--d, 0) * .3s);
 }
-.mini-pump.round { border-radius: 50%; width: 80px; height: 80px; }
-.mini-pump.tall { height: 120px; }
-.mini-port {
-  width: 70px; height: 70px;
+.port-pulse {
+  position: absolute;
+  left: 26.5px; top: 62.5px;
+  width: 51px; height: 51px;
   border-radius: 50%;
-  background: #fff;
-  border: 8px solid var(--blue);
-}
-.card-art > .mini-port {
-  animation: float 4s ease-in-out infinite, pulse 2.4s ease-out infinite;
-  animation-delay: calc(var(--i, 0) * -.8s), 0s;
+  animation: pulse 2.4s ease-out infinite;
 }
 .card-title { font-size: 18px; font-weight: 600; margin: 16px 18px 6px; transition: color .35s ease; }
 .card:hover .card-title,
@@ -441,6 +442,19 @@ h3 { margin: 0 0 8px; }
 @keyframes sheen {
   from { transform: translateX(-120%); }
   to { transform: translateX(260%); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+@keyframes signal {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }
 @keyframes ripple {
   from { opacity: 1; transform: scale(0); }
@@ -549,7 +563,9 @@ h3 { margin: 0 0 8px; }
   .btn, .carousel { transition: none; scroll-behavior: auto; }
   .card-art,
   .card-art > div,
-  .card-art > .mini-port,
+  .card-art .device *,
+  .card:hover .device .trend,
+  .card:focus-visible .device .trend,
   .card:hover .card-art::after,
   .card:focus-visible .card-art::after,
   .carousel-btn.is-rippling::after { animation: none; }
