@@ -8,6 +8,7 @@
   --hero-bg: #EAF3FF;
   --white: #fff;
   --radius-card: 16px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
   --font: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -248,20 +249,42 @@ h3 { margin: 0 0 8px; }
 /* Portfolio carousel */
 .portfolio { padding: 80px 0 96px; background: var(--surface); }
 .portfolio h2 { margin-bottom: 40px; }
+.portfolio h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform .8s var(--ease-out) .15s;
+}
+.portfolio.is-visible h2::after,
+.portfolio:not(.anim-ready) h2::after { transform: scaleX(1); }
 .carousel-wrap { position: relative; display: flex; align-items: center; gap: 8px; }
 .carousel {
+  position: relative;
   display: flex;
   gap: 20px;
   list-style: none;
-  margin: 0;
-  padding: 4px;
+  /* vertical padding keeps lifted cards and shadows from being clipped */
+  margin: -24px 0 -44px;
+  padding: 24px 8px 44px;
+  scroll-padding-inline: 8px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   flex: 1;
 }
 .carousel::-webkit-scrollbar { display: none; }
+/* Entrance, centre-focus depth (--d-* set by JS) and hover all compose into one transform */
 .card {
+  --lift: 0px;
+  --enter-y: 0px;
+  --enter-o: 1;
+  --scale: var(--d-scale, 1);
+  --op: var(--d-op, 1);
   scroll-snap-align: start;
   flex: 0 0 268px;
   background: #fff;
@@ -269,19 +292,62 @@ h3 { margin: 0 0 8px; }
   box-shadow: 0 6px 20px rgba(25, 25, 25, .07);
   padding: 0 0 20px;
   overflow: hidden;
+  transform: translateY(calc(var(--enter-y) - var(--lift))) scale(var(--scale));
+  opacity: calc(var(--enter-o) * var(--op));
+  transition: transform .35s var(--ease-out), opacity .35s ease, box-shadow .35s var(--ease-out);
 }
+.portfolio.anim-ready:not(.is-visible) .card { --enter-y: 24px; --enter-o: 0; }
+.portfolio.is-entering .card {
+  transition-duration: .6s;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.card:hover,
+.card:focus-visible {
+  --lift: 6px;
+  --scale: 1;
+  --op: 1;
+  box-shadow: 0 16px 32px rgba(0, 103, 240, .16);
+}
+.card:focus-visible { border-radius: var(--radius-card); outline-offset: 3px; }
 .card-art {
+  position: relative;
+  overflow: hidden;
   height: 150px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 12px;
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -2s);
 }
-.grad-1 { background: linear-gradient(135deg, #EAF3FF, #B9D6FF); }
-.grad-2 { background: linear-gradient(135deg, #F1F4F4, #CDE9D5); }
-.grad-3 { background: linear-gradient(135deg, #EAF3FF, #9FC2FF); }
-.grad-4 { background: linear-gradient(135deg, #140066, #0067F0); }
-.grad-5 { background: linear-gradient(135deg, #F1F4F4, #D5DEE3); }
+.card-art::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.card:hover .card-art::after,
+.card:focus-visible .card-art::after { animation: sheen .9s ease forwards; }
+.card-art > div {
+  animation: float 4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -.8s);
+  transition: scale .35s var(--ease-out), transform .35s var(--ease-out);
+}
+.card:hover .card-art > div,
+.card:focus-visible .card-art > div { scale: 1.08; transform: rotate(-3deg); }
+.portfolio.anim-ready:not(.in-view) .card-art,
+.portfolio.anim-ready:not(.in-view) .card-art > div { animation-play-state: paused; }
+.grad-1 { background-image: linear-gradient(135deg, #EAF3FF, #B9D6FF); }
+.grad-2 { background-image: linear-gradient(135deg, #F1F4F4, #CDE9D5); }
+.grad-3 { background-image: linear-gradient(135deg, #EAF3FF, #9FC2FF); }
+.grad-4 { background-image: linear-gradient(135deg, #140066, #0067F0); }
+.grad-5 { background-image: linear-gradient(135deg, #F1F4F4, #D5DEE3); }
 .mini-pump {
   width: 58px; height: 92px;
   background: #fff;
@@ -296,9 +362,17 @@ h3 { margin: 0 0 8px; }
   background: #fff;
   border: 8px solid var(--blue);
 }
-.card-title { font-size: 18px; font-weight: 600; margin: 16px 18px 6px; }
+.card-art > .mini-port {
+  animation: float 4s ease-in-out infinite, pulse 2.4s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * -.8s), 0s;
+}
+.card-title { font-size: 18px; font-weight: 600; margin: 16px 18px 6px; transition: color .35s ease; }
+.card:hover .card-title,
+.card:focus-visible .card-title { color: var(--blue); }
 .card p { font-size: 14px; color: var(--muted); margin: 0 18px; }
 .carousel-btn {
+  position: relative;
+  overflow: hidden;
   flex: 0 0 auto;
   width: 44px; height: 44px;
   border-radius: 50%;
@@ -309,9 +383,69 @@ h3 { margin: 0 0 8px; }
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color .3s ease, box-shadow .3s ease, transform .2s var(--ease-out);
 }
-.carousel-btn:hover { background: var(--headline-blue); }
+.carousel-btn svg { transition: transform .25s var(--ease-out); }
+.carousel-btn:hover:not(:disabled) { background: var(--headline-blue); box-shadow: 0 6px 14px rgba(0, 103, 240, .3); }
+.carousel-btn.prev:hover:not(:disabled) svg { transform: translateX(-3px); }
+.carousel-btn.next:hover:not(:disabled) svg { transform: translateX(3px); }
+.carousel-btn:active:not(:disabled) { transform: scale(.92); }
 .carousel-btn:disabled { background: #b9c8dc; cursor: default; }
+.carousel-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .5);
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+}
+.carousel-btn.is-rippling::after { animation: ripple .5s ease-out; }
+
+.carousel-dots {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 48px;
+}
+.carousel-dots[hidden] { display: none; }
+/* 24px hit area, 10px visible dot via content-box background */
+.carousel-dot {
+  width: 24px;
+  height: 24px;
+  padding: 7px;
+  border: none;
+  border-radius: 9999px;
+  background: #b9c8dc;
+  background-clip: content-box;
+  cursor: pointer;
+  transition: width .35s var(--ease-out), background-color .35s ease;
+}
+.carousel-dot:hover { background-color: #8fa8c8; }
+.carousel-dot[aria-current="true"] { width: 42px; background-color: var(--blue); }
+
+@keyframes gradientShift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes float {
+  0%, 100% { translate: 0 6px; rotate: -1.5deg; }
+  50% { translate: 0 -6px; rotate: 1.5deg; }
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 103, 240, .45); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(0, 103, 240, 0); }
+}
+@keyframes sheen {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(260%); }
+}
+@keyframes ripple {
+  from { opacity: 1; transform: scale(0); }
+  to { opacity: 0; transform: scale(1.6); }
+}
 
 /* Mission */
 .mission { padding: 96px 0; }
@@ -413,4 +547,15 @@ h3 { margin: 0 0 8px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .carousel { transition: none; scroll-behavior: auto; }
+  .card-art,
+  .card-art > div,
+  .card-art > .mini-port,
+  .card:hover .card-art::after,
+  .card:focus-visible .card-art::after,
+  .carousel-btn.is-rippling::after { animation: none; }
+  .carousel-btn svg { transition: none; }
+  .carousel-btn.prev:hover:not(:disabled) svg,
+  .carousel-btn.next:hover:not(:disabled) svg { transform: none; }
+  .portfolio.anim-ready:not(.is-visible) .card { --enter-y: 0px; }
+  .portfolio.is-entering .card { transition-delay: 0s; }
 }
