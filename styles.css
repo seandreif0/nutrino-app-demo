@@ -341,9 +341,6 @@ h3 { margin: 0 0 8px; }
 }
 .card:hover .card-art > div,
 .card:focus-visible .card-art > div { scale: 1.08; transform: rotate(-3deg); }
-.portfolio.anim-ready:not(.in-view) .card-art,
-.portfolio.anim-ready:not(.in-view) .card-art > div,
-.portfolio.anim-ready:not(.in-view) .device * { animation-play-state: paused; }
 .grad-1 { background-image: linear-gradient(135deg, #EAF3FF, #B9D6FF); }
 .grad-2 { background-image: linear-gradient(135deg, #F1F4F4, #CDE9D5); }
 .grad-3 { background-image: linear-gradient(135deg, #EAF3FF, #9FC2FF); }
@@ -367,6 +364,9 @@ h3 { margin: 0 0 8px; }
   border-radius: 50%;
   animation: pulse 2.4s ease-out infinite;
 }
+.portfolio.anim-ready:not(.in-view) .card-art,
+.portfolio.anim-ready:not(.in-view) .card-art > div,
+.portfolio.anim-ready:not(.in-view) .device * { animation-play-state: paused; }
 .card-title { font-size: 18px; font-weight: 600; margin: 16px 18px 6px; transition: color .35s ease; }
 .card:hover .card-title,
 .card:focus-visible .card-title { color: var(--blue); }
