@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniMed-inspired demo landing page</title>
+<meta name="description" content="Demo marketing landing page inspired by MiniMed. Not affiliated with Medtronic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 24 L12 8 L16 16 L20 8 L28 24 Z' fill='%230067F0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="container">
+    <a href="#">Healthcare professionals <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo" aria-label="minimed home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 24 L12 8 L16 16 L20 8 L28 24 Z" fill="#0067F0"/>
+      </svg>
+      <span class="wordmark">minimed</span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Diabetes.shop</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#" class="locale">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/>
+        </svg>
+        <span>United States</span>
+      </a>
+      <button class="icon-btn" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Everything a tubeless pump should be</h1>
+        <p class="hero-sub"><strong>MiniMed Fit system.</strong> Longer wear without interruption.&#8224; Less to think about.</p>
+        <a href="#" class="btn btn-primary">Learn more</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="phone-mock">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="glucose-now">100 <span>mg/dL</span></div>
+            <div class="insulin-line">Active insulin <strong>0.3 U</strong></div>
+            <svg class="glucose-chart" viewBox="0 0 220 90" role="img" aria-label="Glucose trend chart within target range">
+              <rect x="0" y="25" width="220" height="40" fill="#DDF3E4"/>
+              <polyline points="0,58 22,52 44,56 66,44 88,48 110,38 132,42 154,34 176,40 198,33 220,36"
+                fill="none" stroke="#0067F0" stroke-width="2.5" stroke-linejoin="round"/>
+              <line x1="0" y1="25" x2="220" y2="25" stroke="#2EA44F" stroke-width="1" stroke-dasharray="4 3"/>
+              <line x1="0" y1="65" x2="220" y2="65" stroke="#2EA44F" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="4" y="20" font-size="8" fill="#626363">180</text>
+              <text x="4" y="76" font-size="8" fill="#626363">70</text>
+            </svg>
+            <div class="phone-legend">Time in Range <strong>78%</strong></div>
+          </div>
+        </div>
+        <div class="pump-shape pump-hero">
+          <div class="pump-screen"></div>
+          <div class="pump-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flex band -->
+  <section class="flex-band">
+    <div class="container flex-grid">
+      <div class="flex-art" aria-hidden="true">
+        <div class="pump-shape pump-tall">
+          <div class="pump-screen"></div>
+          <div class="pump-dot"></div>
+        </div>
+      </div>
+      <div class="flex-copy">
+        <h2 class="h1-style">More freedom is here with MiniMed Flex</h2>
+        <p>Advanced automated insulin delivery is here with either the Instinct sensor or the Simplera Sync sensor.</p>
+        <p>See if you're eligible to try the system for 30 days at no cost.</p>
+        <div class="btn-row">
+          <a href="#" class="btn btn-primary">Learn more</a>
+          <a href="#" class="btn btn-secondary">Try for 30 days</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product carousel -->
+  <section class="portfolio">
+    <div class="container">
+      <h2>Explore our product portfolio</h2>
+      <div class="carousel-wrap">
+        <button class="carousel-btn prev" aria-label="Previous products" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <ul class="carousel" role="list">
+          <li class="card">
+            <div class="card-art grad-1" aria-hidden="true"><div class="mini-pump"></div></div>
+            <h3 class="card-title">MiniMed Fit system</h3>
+            <p>Tubeless, longer-wear patch pump with automated insulin delivery.</p>
+          </li>
+          <li class="card">
+            <div class="card-art grad-2" aria-hidden="true"><div class="mini-pump round"></div></div>
+            <h3 class="card-title">MiniMed Go system</h3>
+            <p>A simpler start to pumping — smart dosing without the learning curve.</p>
+          </li>
+          <li class="card">
+            <div class="card-art grad-3" aria-hidden="true"><div class="mini-pump"></div></div>
+            <h3 class="card-title">MiniMed 780G system</h3>
+            <p>Our most advanced pump with automatic corrections every 5 minutes.</p>
+          </li>
+          <li class="card">
+            <div class="card-art grad-4" aria-hidden="true"><div class="mini-pump tall"></div></div>
+            <h3 class="card-title">MiniMed Flex system</h3>
+            <p>Advanced delivery with your choice of Instinct or Simplera Sync sensor.</p>
+          </li>
+          <li class="card">
+            <div class="card-art grad-5" aria-hidden="true"><div class="mini-port"></div></div>
+            <h3 class="card-title">i-Port Advance injection port</h3>
+            <p>One insertion, multiple injections — a break from daily shots.</p>
+          </li>
+        </ul>
+        <button class="carousel-btn next" aria-label="Next products">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="mission">
+    <div class="container">
+      <h2>We make every day a better day for people with diabetes.</h2>
+      <p class="mission-sub">MiniMed believes technology should lift the burden of diabetes.</p>
+      <div class="btn-row center">
+        <a href="#" class="btn btn-primary">Begin my journey</a>
+        <a href="#" class="btn btn-secondary">About MiniMed</a>
+      </div>
+      <div class="tiles">
+        <div class="tile">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#0067F0" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <h3>Confidently spend more Time in Range</h3>
+          <p>Automation works in the background so you can focus on your day.</p>
+        </div>
+        <div class="tile">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#0067F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3>FDA-cleared devices you can trust</h3>
+          <p>Decades of innovation, rigorously tested and clinically studied.</p>
+        </div>
+        <div class="tile">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#0067F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v11H4z"/><path d="M4 7l3-4h10l3 4M9 12h6"/></svg>
+          <h3>We handle the insurance hassle</h3>
+          <p>Our team works with your insurer so you don't have to.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support band -->
+  <section class="support">
+    <div class="container">
+      <h2>Get support</h2>
+      <p>Access online resources or reach out directly.</p>
+      <div class="btn-row center">
+        <a href="#" class="btn btn-outline-white">Product support</a>
+        <a href="#" class="btn btn-outline-white">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footnotes / ISI -->
+  <section class="footnotes">
+    <div class="container">
+      <h2 class="footnotes-heading">Important Safety Information</h2>
+      <p class="demo-note">Placeholder demo copy — not real safety information.</p>
+      <p>&#8224; Placeholder footnote. Wear duration and feature availability are illustrative only and do not describe any real product claim.</p>
+      <p>MiniMed Fit system (placeholder): The system is intended for the continuous delivery of insulin. Do not use if you are unwilling or unable to perform the required self-care tasks. Placeholder text only.</p>
+      <p>MiniMed Flex / 780G systems (placeholder): Automated insulin delivery systems require a prescription and training. Individual results may vary. Placeholder text only.</p>
+      <div class="warning-box" role="note">
+        <strong>WARNING:</strong> Placeholder warning text for demonstration purposes only. Always consult a real healthcare professional before making therapy decisions.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" aria-label="minimed home">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 24 L12 8 L16 16 L20 8 L28 24 Z" fill="#0067F0"/>
+        </svg>
+        <span class="wordmark">minimed</span>
+      </a>
+      <p class="footer-contact">Contact us<br><a href="tel:18000000000">1-800-000-0000</a></p>
+    </div>
+    <nav class="footer-col" aria-label="About MiniMed">
+      <h3>About MiniMed</h3>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Newsroom</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Information">
+      <h3>Information</h3>
+      <ul>
+        <li><a href="#">Healthcare professionals</a></li>
+        <li><a href="#">Product recall notices</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Demo only &mdash; not affiliated with Medtronic MiniMed, Inc.</p>
+    <ul class="footer-legal">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
