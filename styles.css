@@ -286,7 +286,7 @@ h3 { margin: 0 0 8px; }
   --scale: var(--d-scale, 1);
   --op: var(--d-op, 1);
   scroll-snap-align: start;
-  flex: 0 0 268px;
+  flex: 0 0 min(268px, 100%);
   background: #fff;
   border-radius: var(--radius-card);
   box-shadow: 0 6px 20px rgba(25, 25, 25, .07), 0 0 0 1px rgba(25, 25, 25, .05);
